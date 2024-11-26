@@ -4,11 +4,14 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
     mode: "development", // Change to 'production' for production builds
-    entry: "./src/index.js", // Entry point for the application
+    entry: "./index.js", // Entry point for the application
     output: {
         filename: "bundle.js", // Name of the output file
         path: path.resolve(__dirname, "dist"), // Output directory
         clean: true, // Cleans the output directory before building
+    },
+    resolve: {
+        extensions: [".js", ".jsx"], // Allow importing .jsx files
     },
     devServer: {
         static: "./dist", // Directory to serve static files
@@ -17,6 +20,16 @@ module.exports = {
     },
     module: {
         rules: [
+            {
+                test: /\.jsx?$/,
+                exclude: /node_modules/,
+                use: {
+                    loader: "babel-loader",
+                    options: {
+                        presets: ["@babel/preset-env", "@babel/preset-react"],
+                    },
+                },
+            },
             {
                 test: /\.js$/, // Process JavaScript files
                 exclude: /node_modules/, // Ignore node_modules
@@ -43,7 +56,7 @@ module.exports = {
     },
     plugins: [
         new HtmlWebpackPlugin({
-            template: "./src/index.html", // HTML template file
+            template: "./index.html", // HTML template file
             filename: "index.html", // Output HTML file name
         }),
         new MiniCssExtractPlugin({
