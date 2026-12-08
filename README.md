@@ -1,6 +1,6 @@
 # Rupesh Bal: Game Portfolio
 
-Live site: https://rupesh-dev07.github.io/
+Live site: https://rupesh-dev07.github.io/Portfolio/
 
 A static site, no build step. GitHub Pages publishes the `main` branch on every push.
 
